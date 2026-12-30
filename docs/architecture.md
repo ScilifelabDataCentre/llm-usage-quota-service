@@ -147,7 +147,7 @@ task_requests_exempt: true
 
 - **`CounterStore` protocol** with an `InMemoryCounterStore` for the MVP. Keys: `(user_id, metric, window, window_start, model)`; per-model counters are summed for `*`-scoped limits. Expired windows are pruned periodically.
 - **PostgreSQL is the source of truth; memory is a cache.** Every usage record is appended to `usage_events`. A **write-behind flusher** batches inserts every N seconds (**default 30 s**, set 2026-12-14, configurable; the initial plan's 5 min also works but widens the crash-loss window for no real gain at this scale) and flushes on graceful shutdown.
-- **Rehydration on startup:** sum `usage_events` for the current month (and current day/hour/minute) per user/model and load into memory. At ~150 users this is a cheap query; add hourly rollups later if it grows.
+- **Rehydration on startup:** sum `usage_events` for the current month (and current day/hour/minute) per user/model and load into memory. At ~150 users this is a cheap query; add hourly aggregations later if it grows.
 - **Idempotency:** `request_id` is unique; duplicate `/v1/usage` calls are ignored.
 - **Single replica, single worker** for MVP (one uvicorn worker — multiple workers would each hold separate counters). Documented as a hard constraint. HA path: a `RedisCounterStore` behind the same protocol, then N stateless replicas.
 

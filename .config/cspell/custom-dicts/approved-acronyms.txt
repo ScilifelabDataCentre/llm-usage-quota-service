@@ -27,3 +27,11 @@ NCBI
 ORCID
 RRID
 RRIDs
+
+# IT systems, software and applications
+OWUI
+VLLM
+
+# Technical concepts
+AI
+LLM
