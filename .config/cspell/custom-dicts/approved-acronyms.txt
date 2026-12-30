@@ -30,6 +30,7 @@ RRIDs
 
 # IT systems, software and applications
 OWUI
+owui
 VLLM
 
 # Technical concepts

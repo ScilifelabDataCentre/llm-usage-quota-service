@@ -36,6 +36,7 @@ pasteable
 pgdata
 Pinga
 postgres
+postgresql
 prek
 pyupgrade
 RACI
@@ -47,5 +48,6 @@ structlog
 testcontainers
 trivy
 uvicorn
+webui
 Zenodo
 ZSON
