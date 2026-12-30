@@ -14,20 +14,12 @@ An API-first service that an Open WebUI filter calls before each request (check 
 ## Current status
 
 - M0 (Open WebUI verification) is done. Its findings are in `docs/architecture.md` §2.
-- **Now: M1, repo skeleton and CI.** Nothing beyond the skeleton exists yet.
+- M1, repo skeleton and CI is done. Nothing beyond the skeleton exists yet.
+- **Next: M2, Domain core.** Policy schema + loader, windows, limit engine, tier resolution. Unit tests only, no I/O.
 
-### M1 tasks
+### M2 tasks
 
-1. `pyproject.toml` managed with `uv` (`uv.lock` committed): package `quota_service` in `src/`, Python `>=3.14`, the dependencies and dev tools listed under *Stack*.
-2. Tool config in `pyproject.toml`: ruff (lint + format), mypy (strict for `src/quota_service/domain/`), pytest (+ markers below), coverage.
-3. Directory layout from `docs/architecture.md` §6, with empty packages and `__init__.py` files.
-4. A minimal FastAPI app factory (`main.py`) with `GET /healthz`, and one unit test for it.
-5. `Dockerfile` (multi-stage, non-root user, runs uvicorn with **one** worker) and `deploy/compose.dev.yml` (service + PostgreSQL).
-6. GitHub Actions: `ci-dev.yml` and `ci-test.yml`
-7. Pre-commit config (ruff).
-8. Update the existing `README.md` if needed (short: what it is, how to run locally, how to test).
-
-Done means: `uv sync`, all commands under *Commands* pass locally and in CI, and `docker compose -f deploy/compose.dev.yml up` starts the service and answers `/healthz`.
+#todo
 
 ## Stack
 
