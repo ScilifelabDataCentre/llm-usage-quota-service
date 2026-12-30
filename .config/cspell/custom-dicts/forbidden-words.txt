@@ -194,6 +194,8 @@
 !Remodeling
 !revolutionized
 !Revolutionized
+!rollup
+!rollups
 !rumors
 !Rumors
 !signaling

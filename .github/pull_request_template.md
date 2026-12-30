@@ -1,17 +1,3 @@
-<!--
-Pull Request Template
-
-What is this:
-A template to help PRs be prepared and reviewed thoroughly and consistently.
-
-What to do:
-Copy this file to your own repository and edit / extend where needed.
-The location of the file should be: <your-repository>/.github/pull_request_template.md
-
-What then?
-When you open a PR, the PR description will automatically display the contents of this file.
--->
-
 ## Description
 
 _Use this section to:_

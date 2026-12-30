@@ -22,6 +22,11 @@ exclude = [
     '.*#metadata-for-\{\{service-name\}\}$', # template header with placeholder
 ]
 
+# Skip loopback addresses (127.0.0.0/8, ::1, localhost), e.g. local dev URLs
+# in docs and CI smoke tests; nothing is listening there during the check.
+# https://lychee.cli.rs/guides/cli/#--exclude-loopback
+exclude_loopback = true
+
 # Include more file types
 # Defaults are included in the list (v0.24.2)
 # https://lychee.cli.rs/guides/cli/#--extensions
