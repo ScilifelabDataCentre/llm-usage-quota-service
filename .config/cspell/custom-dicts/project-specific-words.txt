@@ -5,13 +5,17 @@
 # 
 # One word per line, in alphabetical order.
 # ---
+asyncpg
 Berserkers
 Berzelius
 Bitwarden
 citability
+datetimez
 Distributables
 Dockerfiles
 Figshare
+healthz
+isready
 jsquery
 Kivy
 logfmt
@@ -21,14 +25,21 @@ mdlint
 Miarka
 MSBFS
 nerdctl
+nologin
 Pandoc
 pandoc
 pasteable
+pgdata
 Pinga
 prek
 RACI
+readyz
+respx
 RORID
 sarif
+structlog
+testcontainers
 trivy
+uvicorn
 Zenodo
 ZSON

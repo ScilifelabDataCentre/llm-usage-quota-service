@@ -62,6 +62,7 @@ Pytest markers: `integration`, `system`. Unmarked tests are unit tests and must 
 - Type hints everywhere; small functions; docstrings on public functions. Follow ruff's defaults otherwise.
 - Database changes only through Alembic migrations.
 - Run tests before considering a task done.
+- If asked to write a commit message, write a short message, if applicable use a prefix of "feat" for features, "fix" for fixes. Do not mention work on tests unless that was the primary work done.
 
 ## Don'ts
 - Don't stray from the core task given. Any refactoring or other changes should first be explicitly asked.

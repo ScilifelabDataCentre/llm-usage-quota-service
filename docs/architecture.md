@@ -220,7 +220,7 @@ llm-usage-quota-service/
 ├── docs/                      # design docs such as architecture.md, api.md (later)
 ├── Dockerfile                 # multi-stage, non-root
 ├── pyproject.toml / uv.lock
-├── .github/workflows/         # ci.yml, release.yml
+├── .github/workflows/         # ci-dev.yml, ci-test.yml (release.yml later)
 ├── LICENSE, README.md, CONTRIBUTING.md, SECURITY.md
 └── AGENTS.md
 ```
@@ -229,7 +229,7 @@ llm-usage-quota-service/
 
 **CI-dev:** lint + type-check → unit. On feature branches.
 
-**CI-test:** integration (Postgres service container) → build → system tests. All branches.
+**CI-test:** integration (PostgreSQL via testcontainers) → build + `/healthz` smoke test → system tests (from M4). All branches.
 
 **Open-source hygiene:** **MIT license** (decided 2026-12-14, following SciLifeLab Data Centre's policy for its open-source projects), no OWUI trademarks in names, example policy without internal numbers.
 

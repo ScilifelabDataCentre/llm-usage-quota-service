@@ -3,7 +3,9 @@
 ![Status: Work in Progress](https://img.shields.io/badge/status-work%20in%20progress-yellow)
 [![Lychee Link Checker](https://github.com/ScilifelabDataCentre/data-centre-template/actions/workflows/lychee-main.yml/badge.svg?branch=main)](https://github.com/ScilifelabDataCentre/data-centre-template/actions/workflows/lychee-main.yml)
 
-This is a service for token budgets and usage tracking for Open WebUI.
+An API-first service for token budgets and usage tracking, built to work with Open WebUI.
+A filter installed in Open WebUI calls the service before each request (check limits) and after it
+(record token usage). Design: [docs/architecture.md](docs/architecture.md).
 
 ## Branch Strategy
 
@@ -14,9 +16,29 @@ Work should be performed in short-lived feature branches, then merged into the m
 
 ```bash
 # Clone the git repository:
-git clone git clone https://github.com/ScilifelabDataCentre/llm-usage-quota-service.git
+git clone https://github.com/ScilifelabDataCentre/llm-usage-quota-service.git
 cd ./llm-usage-quota-service
+
+# Install Python 3.14 (if needed), all dependencies and dev tools into .venv:
+uv sync
+
+# Install the git hooks (ruff lint + format on commit):
+uv run pre-commit install
 ```
+
+### Run locally
+
+```bash
+# Directly, with auto-reload:
+uv run uvicorn --factory quota_service.main:create_app --reload
+
+# Or in Docker, together with PostgreSQL:
+docker compose -f deploy/compose.dev.yml up --build
+
+curl http://127.0.0.1:8000/healthz   # {"status":"ok"}
+```
+
+The service must run with **one** uvicorn worker: usage counters are kept in memory.
 
 ## Development
 
@@ -44,16 +66,13 @@ chmod +x ./scripts/check.sh
 ./scripts/check.sh
 
 # or run each check individually:
-# format
-ruff format .    # rewrites files in place
-# lint
-ruff check .
-uv run ruff format --check src tests
-# mypy checks
-uv run mypy
+uv run ruff check .
+uv run ruff format .     # rewrites files in place
+uv run ruff format --check .
+uv run mypy src
 
-# run tests
-pytest tests/unit -v
+# run unit tests
+uv run pytest -m "not integration and not system"
 
 git add .
 git commit -S -m "<commit-message>"
@@ -82,5 +101,19 @@ uv.lock records the exact versions installed.
 Optionals, --optional, are to be reserved for optional backends that the user can install.
 
 ## Testing
+
+```bash
+uv run pytest -m "not integration and not system"   # unit tests: fast, no Docker or network
+uv run pytest -m integration                        # needs Docker (testcontainers PostgreSQL)
+
+# Unit tests with coverage (CI requires >= 90 % on src/quota_service/domain/):
+uv run coverage run -m pytest -m "not integration and not system"
+uv run coverage report
+```
+
+Load tests use Locust and are run manually: `uv sync --group load`.
+
+CI runs in GitHub Actions: `ci-dev.yml` (lint, type-check, unit tests) and
+`ci-test.yml` (integration tests, image build and `/healthz` smoke test).
 
 ## Usage

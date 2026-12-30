@@ -1,0 +1,3 @@
+# The Open WebUI filter runs inside Open WebUI (Python 3.12), not in the service.
+extend = "../pyproject.toml"
+target-version = "py312"

@@ -1,0 +1,117 @@
+[project]
+name = "llm-usage-quota-service"
+version = "0.1.0"
+description = "Token budgets and usage tracking for LLM chat frontends such as Open WebUI."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE-CODE"]
+authors = [{ name = "SciLifeLab Data Centre" }]
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.170.2",
+    "prometheus-client>=0.27.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.5",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "structlog>=26.1.0",
+    "uvicorn>=0.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "quota_service"
+
+[dependency-groups]
+dev = [
+    "coverage>=7.18.1",
+    "httpx>=0.29.0",
+    "hypothesis>=6.179.0",
+    "mypy>=2.5.0",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.8",
+    "testcontainers[postgres]>=4.16.0",
+    "types-pyyaml>=6.0.12.20261229",
+]
+load = [
+    "locust>=2.49.0",
+]
+
+[tool.uv]
+# Locust is heavy and only used for manual load tests: `uv sync --group load`.
+default-groups = ["dev"]
+
+# --- Ruff --------------------------------------------------------------------
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings
+    "F",     # pyflakes
+    "I",     # isort
+    "B",     # flake8-bugbear
+    "UP",    # pyupgrade
+    "SIM",   # flake8-simplify
+    "DTZ",   # flake8-datetimez: no naive datetimes
+    "ASYNC", # flake8-async
+    "RUF",   # ruff-specific
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["quota_service"]
+
+# --- mypy --------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.14"
+files = ["src"]
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+
+[[tool.mypy.overrides]]
+module = "quota_service.domain.*"
+strict = true
+
+# --- pytest ------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "integration: needs Docker (testcontainers PostgreSQL)",
+    "system: full stack via deploy/compose.system.yml",
+]
+
+# --- coverage ----------------------------------------------------------------
+[tool.coverage.run]
+source = ["quota_service"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "\\.\\.\\.$",
+]

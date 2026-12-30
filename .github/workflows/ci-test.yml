@@ -1,0 +1,51 @@
+# Slower checks: integration tests against real PostgreSQL, then image build + smoke test.
+---
+name: CI-test
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integration:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      # testcontainers starts PostgreSQL using the runner's Docker daemon.
+      - run: uv run pytest -m integration
+
+  build:
+    name: Build image and smoke test
+    needs: integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Start dev stack
+        run: docker compose -f deploy/compose.dev.yml up --build --detach --wait --wait-timeout 120
+      - name: Check /healthz
+        run: curl --fail --silent --show-error http://127.0.0.1:8000/healthz
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose -f deploy/compose.dev.yml logs
+      - name: Stop dev stack
+        if: always()
+        run: docker compose -f deploy/compose.dev.yml down --volumes
+
+  # system: full stack via deploy/compose.system.yml (`uv run pytest -m system`). Added in M4.
